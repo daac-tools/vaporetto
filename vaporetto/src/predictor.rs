@@ -815,8 +815,8 @@ impl Predictor {
                             &mut sentence.tags[i * self.data.n_tags..(i + 1) * self.data.n_tags],
                         );
                         if !sentence.tag_scores.is_empty() {
-                            sentence.tag_scores[i].replace((&tag_predictor.tags, scores));
-                            scores = vec![];
+                            sentence.tag_scores[i]
+                                .replace((&tag_predictor.tags, core::mem::take(&mut scores)));
                         }
                     }
                 }
